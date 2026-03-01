@@ -7,30 +7,7 @@ nano myipconfig
 
 NOTE: In Linux, the .sh extension is not required.
 
-and paste the code:
-
-```bash
-#!/bin/bash
-
-echo "Ubuntu IP Configuration"
-echo "-------------------------"
-
-for iface in $(ip -o link show | awk -F': ' '{print $2}'); do
-    # Now includes the loopback interface too
-    echo ""
-    echo "$iface:"
-
-    ip_addr=$(ip -4 addr show "$iface" | grep -oP '(?<=inet\s)\d+(\.\d+){3}')
-    prefix=$(ip -4 addr show "$iface" | grep -oP '(?<=inet\s)\d+(\.\d+){3}/\d+' | cut -d/ -f2)
-    mac=$(cat /sys/class/net/$iface/address 2>/dev/null)
-    gateway=$(ip route | grep default | grep "$iface" | awk '{print $3}')
-
-    echo "   IPv4 Address . . . . . . . . . . : ${ip_addr:-N/A}"
-    echo "   Subnet Prefix Length . . . . . . : ${prefix:-N/A}"
-    echo "   Default Gateway . . . . . . . .  : ${gateway:-N/A}"
-    echo "   Physical Address . . . . . . . . : ${mac:-N/A}"
-done
-```
+And paste the code from the "myipconfig" file.
 
 ## make the script executable
 
